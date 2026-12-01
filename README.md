@@ -72,4 +72,14 @@ yarn preview
 bun run preview
 ```
 
+## Contact form email
+
+The contact API sends email through Resend. Set `RESEND_API_KEY` in your local
+`.env` file for development and in the Vercel project's Environment Variables
+for Production and Preview deployments. Keep this key server-side; do not use a
+`NUXT_PUBLIC_` prefix.
+
+Verify the `sevcode.dev` domain in Resend and add the DNS records Resend provides
+to Cloudflare. Redeploy the Vercel project after adding or changing the key.
+
 Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.

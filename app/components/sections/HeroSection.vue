@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { text, isAnimating } = useTypewriter(['Landing Page', 'Web App', 'Sitio Web'])
+const { openModal } = useConsultoriaModal()
 </script>
 
 
@@ -31,7 +32,7 @@ const { text, isAnimating } = useTypewriter(['Landing Page', 'Web App', 'Sitio W
         <div class="flex w-full max-w-sm flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:gap-4">
             <UiAppButton label="Ver Proyectos" href="#proyectos" class="w-full sm:w-auto" />
 
-            <UiAppButton label="Consultoría Gratuita" variant="secondary" href="#contacto" class="w-full sm:w-auto" />
+            <UiAppButton label="Consultoría Gratuita" variant="secondary" class="w-full sm:w-auto" @click="openModal" />
         </div>
 
         <SectionsHeroTechRow />

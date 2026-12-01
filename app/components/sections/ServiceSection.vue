@@ -30,6 +30,7 @@ const included = [
     { icon: 'lucide:accessibility', label: 'Accesibilidad' },
     { icon: 'lucide:code-xml', label: 'Buenas prácticas de código' },
 ]
+
 </script>
 
 <template>

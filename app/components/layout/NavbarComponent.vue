@@ -1,11 +1,11 @@
 <script setup lang="ts">
 
 const isMenuOpen = ref(false)
+const { openModal } = useConsultoriaModal()
 
 const links = [
     { label: 'Servicios', href: '#servicios', id: "01" },
     { label: 'Proyectos', href: '#proyectos', id: "02" },
-    { label: 'Sobre mi', href: '#contacto', id: "03" },
 ]
 
 const toggleMenu = () => {
@@ -20,6 +20,11 @@ watch(isMenuOpen, (isOpen) => {
 
 const closeMenu = () => {
     isMenuOpen.value = false
+}
+
+const openQuoteRequest = () => {
+    closeMenu()
+    openModal()
 }
 
 
@@ -40,7 +45,7 @@ const closeMenu = () => {
         </ul>
 
         <div class="hidden md:flex items-center gap-4">
-            <UiAppButton label="Contáctame" variant="primary" href="#contacto" />
+            <UiAppButton label="Contáctame" variant="primary" @click="openQuoteRequest" />
             <UiToggleTheme />
         </div>
 
@@ -72,10 +77,10 @@ const closeMenu = () => {
 
             <!-- Footer: botones, email y redes -->
             <div class="shrink-0 space-y-3 border-t border-blue-gray-muted/20 p-[var(--navbar-padding)]">
-                <a href="#contacto"
-                    class="block rounded-xl bg-orange-accent py-4 text-center text-base font-semibold text-white hover:bg-orange-accent/80 active:bg-orange-accent/80 transition-colors">
+                <button type="button" @click="openQuoteRequest"
+                    class="block rounded-xl bg-orange-accent py-4 text-center text-base font-semibold text-white hover:bg-orange-accent/80 active:bg-orange-accent/80 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-accent">
                     Consultoría Gratuita
-                </a>
+                </button>
                 <div class="flex items-center justify-between pt-2">
                     <div class="flex gap-2">
                         <a href="https://github.com/sebascodeDev" aria-label="GitHub" target="_blank" rel="noopener noreferrer"

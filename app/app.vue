@@ -4,4 +4,5 @@
   <SectionsServiceSection/>
   <SectionsProjectSection/>
   <LayoutFooter/>
+  <SectionsQuoteModal/>
 </template>
